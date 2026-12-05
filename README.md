@@ -40,7 +40,7 @@ the average was 66.5 FPS, about 6 % lower than at 1280x720 for 56 % more pixels.
 1600x900 to 1728x972 made practically no difference, which suggests the CPU is the limit rather
 than the GPU.
 
-1728x972 is the largest 16:9 window that fits on this display. Fullscreen has not been tried yet.
+1728x972 is the largest 16:9 window that fits on this display. Fullscreen was not tested.
 
 ## What works and what does not
 
@@ -59,7 +59,9 @@ Does not work, or is not tested:
 - **Steam's Play button and the Arma Reforger icon in CrossOver.** Both launch
   `steam://rungameid/1874880`, which goes through the BattlEye launcher and does not load the
   patch's `dxgi.dll`. Use the launcher from this guide instead. (Clicking them was not tried.)
-- **Fullscreen:** not tested yet.
+- **Fullscreen:** not tested.
+- **Workshop addons in game:** not tested. Downloads do start from the in-game Workshop menu and
+  write to the addons folder (see below).
 
 Problems seen:
 
@@ -75,6 +77,11 @@ Problems seen:
   per session. No visual effect has been noticed.
 - **Script exceptions in the tutorial** (`NULL pointer to instance` at the firing range). The
   game writes them to `crash.log` and keeps running.
+- **Errors while downloading from the Workshop.** `console.log` shows
+  `Cannot move a file ... .jpg` for the preview thumbnails, and the download dialog throws script
+  exceptions (`SCR_WorkshopDownloadSequence`). The game keeps running and the addon data is
+  written. The log does not say when a download finishes, so do not close the game right after
+  queueing them.
 
 ## What you need
 
