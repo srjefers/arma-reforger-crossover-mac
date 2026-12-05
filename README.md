@@ -30,14 +30,17 @@ FPS measured with `-logStats` (one sample every 10 s), in a window, on the Mediu
 | Combat Ops – Arland | 1280x720 | 24 min | 79.4 | 59.9 | 105.5 |
 | Operation Omega, first mission | 1280x720 | 5 min | 70.8 | 55.8 | 100.3 |
 | Operation Omega, first mission | 1600x900 | 56 min | 62.6 | 47.4 | 120.0 |
+| Operation Omega, first mission | 1728x972 | 10 min | 61.9 | 43.1 | 90.1 |
 
 "Lowest FPS" is the worst 10-second sample, not counting loading screens.
 
-The two Operation Omega rows are not the same stretch of play: the 1280x720 one only covers the
-first five minutes of the mission. Over the first five minutes of each of the four attempts at
-1600x900 the average was 66.5 FPS, about 6 % lower than at 1280x720 for 56 % more pixels.
+The Operation Omega rows are not the same stretch of play: the 1280x720 one only covers the first
+five minutes of the mission. Over the first five minutes of each of the four attempts at 1600x900
+the average was 66.5 FPS, about 6 % lower than at 1280x720 for 56 % more pixels. Going from
+1600x900 to 1728x972 made practically no difference, which suggests the CPU is the limit rather
+than the GPU.
 
-Fullscreen has not been tried yet.
+1728x972 is the largest 16:9 window that fits on this display. Fullscreen has not been tried yet.
 
 ## What works and what does not
 
@@ -56,14 +59,14 @@ Does not work, or is not tested:
 - **Steam's Play button and the Arma Reforger icon in CrossOver.** Both launch
   `steam://rungameid/1874880`, which goes through the BattlEye launcher and does not load the
   patch's `dxgi.dll`. Use the launcher from this guide instead. (Clicking them was not tried.)
-- **Fullscreen and windows larger than 1600x900:** not tested yet.
+- **Fullscreen:** not tested yet.
 
 Problems seen:
 
 - **"R6025" error when exiting to the menu, once.** After 24 minutes of Combat Ops – Arland,
   choosing to exit to the main menu showed the dialog "Wine C++ Runtime Library — Runtime error!
-  R6025" and the game closed. The game had already been saved. It happened in 1 of 5 exits to the
-  menu; three scenario restarts in a later 56-minute session were also fine. R6025 is a pure
+  R6025" and the game closed. The game had already been saved. It happened in 1 of 6 exits to the
+  menu; four scenario restarts in later sessions were also fine. R6025 is a pure
   virtual function call; of the modules in the process, only the game's executable uses the
   function that shows that dialog, so it points to the game itself and not to the patch. It is
   not known whether it also happens on Windows.
