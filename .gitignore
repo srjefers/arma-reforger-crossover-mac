@@ -1,0 +1,5 @@
+enfusion-d3dmetal-fix/
+config.sh
+runs/
+__pycache__/
+.DS_Store
