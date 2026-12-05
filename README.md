@@ -20,19 +20,24 @@ Tested on one machine:
 | Patch | enfusion-d3dmetal-fix v1.0, commit `753df2c624df5c1df95c9510130c7173190ff301` |
 | Compiler | Homebrew mingw-w64 14.0.0_3 (GCC 16.2.0) |
 
-FPS measured with `-logStats` (one sample every 10 s), in a 1280x720 window, on the Medium quality
-preset (the one the game picked by itself), with vsync on, no FSR and no antialiasing:
+FPS measured with `-logStats` (one sample every 10 s), in a window, on the Medium quality preset
+(the one the game picked by itself), with vsync on, no FSR and no antialiasing:
 
-| Scenario | Time measured | Average FPS | Lowest FPS | Highest FPS |
-|---|---|---|---|---|
-| Main menu | — | 118 | 113 | 120 |
-| Tutorial | 9 min | 85.2 | 68.1 | 108.1 |
-| Combat Ops – Arland | 24 min | 79.4 | 59.9 | 105.5 |
-| Operation Omega, first mission | 5 min | 70.8 | 55.8 | 100.3 |
+| Scenario | Window | Time measured | Average FPS | Lowest FPS | Highest FPS |
+|---|---|---|---|---|---|
+| Main menu | 1280x720 | — | 118 | 113 | 120 |
+| Tutorial | 1280x720 | 9 min | 85.2 | 68.1 | 108.1 |
+| Combat Ops – Arland | 1280x720 | 24 min | 79.4 | 59.9 | 105.5 |
+| Operation Omega, first mission | 1280x720 | 5 min | 70.8 | 55.8 | 100.3 |
+| Operation Omega, first mission | 1600x900 | 56 min | 62.6 | 47.4 | 120.0 |
 
 "Lowest FPS" is the worst 10-second sample, not counting loading screens.
 
-Larger windows have not been measured yet, and fullscreen has not been tried.
+The two Operation Omega rows are not the same stretch of play: the 1280x720 one only covers the
+first five minutes of the mission. Over the first five minutes of each of the four attempts at
+1600x900 the average was 66.5 FPS, about 6 % lower than at 1280x720 for 56 % more pixels.
+
+Fullscreen has not been tried yet.
 
 ## What works and what does not
 
@@ -51,16 +56,17 @@ Does not work, or is not tested:
 - **Steam's Play button and the Arma Reforger icon in CrossOver.** Both launch
   `steam://rungameid/1874880`, which goes through the BattlEye launcher and does not load the
   patch's `dxgi.dll`. Use the launcher from this guide instead. (Clicking them was not tried.)
-- **Fullscreen and windows larger than 1280x720:** not tested yet.
+- **Fullscreen and windows larger than 1600x900:** not tested yet.
 
 Problems seen:
 
 - **"R6025" error when exiting to the menu, once.** After 24 minutes of Combat Ops – Arland,
   choosing to exit to the main menu showed the dialog "Wine C++ Runtime Library — Runtime error!
-  R6025" and the game closed. The game had already been saved. It happened in 1 of 4 exits to the
-  menu. R6025 is a pure virtual function call; of the modules in the process, only the game's
-  executable uses the function that shows that dialog, so it points to the game itself and not to
-  the patch. It is not known whether it also happens on Windows.
+  R6025" and the game closed. The game had already been saved. It happened in 1 of 5 exits to the
+  menu; three scenario restarts in a later 56-minute session were also fine. R6025 is a pure
+  virtual function call; of the modules in the process, only the game's executable uses the
+  function that shows that dialog, so it points to the game itself and not to the patch. It is
+  not known whether it also happens on Windows.
 - **D3DMetal message at startup:**
   `Unsupported API: Creating a partial view of a 3D texture is not supported!`. It appears once
   per session. No visual effect has been noticed.
