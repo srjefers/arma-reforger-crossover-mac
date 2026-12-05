@@ -2,7 +2,8 @@
 # play-reforger.command — starts Arma Reforger (single player) in CrossOver with the dxgi.dll
 # you built locally from enfusion-d3dmetal-fix.
 #
-# Reads the bottle name and the expected hash from config.sh (a copy of config.example.sh).
+# Reads the bottle name, the expected hash and the window size from config.sh (a copy of
+# config.example.sh).
 #
 # Before starting it checks that:
 #   1. the dxgi.dll in the game folder has the SHA-256 written in config.sh;
@@ -12,7 +13,8 @@
 # It then calls run-reforger.sh from the patch repository, unmodified.
 #
 # Optional environment variables:
-#   REFORGER_W / REFORGER_H   window size (default 1280 x 720)
+#   REFORGER_W / REFORGER_H   window size for this launch (overrides WINDOW_W / WINDOW_H from
+#                             config.sh; without either, 1280 x 720)
 #   ENF_LOG=1                 the DLL writes dxgi_hook.log in the game folder
 #                             (this is what play-reforger-debug.command sets)
 #   MTL_HUD_ENABLED=1         Metal performance HUD (play-reforger-hud.command)
@@ -30,6 +32,8 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -f "$DIR/config.sh" ] || fail "config.sh is missing. Copy config.example.sh to config.sh and set your bottle and the hash of your dxgi.dll."
 BOTTLE=""
 EXPECTED_SHA256=""
+WINDOW_W=""
+WINDOW_H=""
 . "$DIR/config.sh"
 [ -n "$BOTTLE" ] || fail "BOTTLE is empty in config.sh."
 [ -n "$EXPECTED_SHA256" ] || fail "EXPECTED_SHA256 is empty in config.sh. Set it to the SHA-256 of the dxgi.dll you built."
@@ -38,8 +42,11 @@ RUN="$DIR/enfusion-d3dmetal-fix/run-reforger.sh"
 BOTTLE_DIR="$HOME/Library/Application Support/CrossOver/Bottles/$BOTTLE"
 GAME_DIR="$BOTTLE_DIR/drive_c/Program Files (x86)/Steam/steamapps/common/Arma Reforger"
 WIN_DIR="$BOTTLE_DIR/drive_c/windows"
-W="${REFORGER_W:-1280}"
-H="${REFORGER_H:-720}"
+W="${REFORGER_W:-${WINDOW_W:-1280}}"
+H="${REFORGER_H:-${WINDOW_H:-720}}"
+case "$W$H" in
+  ''|*[!0-9]*) fail "the window size must be two whole numbers; got '$W' x '$H'." ;;
+esac
 
 [ -x "$RUN" ] || fail "run-reforger.sh not found at $RUN"
 [ -d "$GAME_DIR" ] || fail "the game folder does not exist: $GAME_DIR"

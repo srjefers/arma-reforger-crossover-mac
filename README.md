@@ -183,6 +183,7 @@ Edit `config.sh` and set:
 - `EXPECTED_SHA256`: the hash you wrote down in step 4.
 - `BREW_FORMULAS`: the formulae Homebrew installed in step 4 that you did not already have, in
   case you later want to uninstall them with `undo.sh`.
+- `WINDOW_W` and `WINDOW_H` (optional): the window size the launchers use. Empty means 1280x720.
 
 This is the only file added to the game folder. No file of the game, Steam or CrossOver is
 modified, and neither is the bottle's configuration.
@@ -235,10 +236,11 @@ loaded or the bottle is not using D3DMetal.
 All three open with a double-click. Steam has to be open in the bottle; if it is not,
 `run-reforger.sh` opens it and waits 30 seconds.
 
-Options through environment variables:
+The window size comes from `WINDOW_W` and `WINDOW_H` in `config.sh`. Options through environment
+variables:
 
 ```bash
-REFORGER_W=1600 REFORGER_H=900 ./play-reforger.command   # another window size
+REFORGER_W=1728 REFORGER_H=972 ./play-reforger.command   # another window size, this launch only
 REFORGER_DRY_RUN=1 ./play-reforger.command               # only run the checks, start nothing
 ```
 
@@ -277,7 +279,7 @@ launcher refuse to start if the file changes.
 
 | File | What it is for |
 |---|---|
-| `config.example.sh` | Template for `config.sh` (bottle, DLL hash, Homebrew formulae). |
+| `config.example.sh` | Template for `config.sh` (bottle, DLL hash, window size, Homebrew formulae). |
 | `play-reforger.command` | Launcher with the checks. |
 | `play-reforger-hud.command` | Launcher with the Metal HUD. |
 | `play-reforger-debug.command` | Launcher with the DLL log. |
